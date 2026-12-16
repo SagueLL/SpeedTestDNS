@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Visor de configuración de red</title>
+
+    <link rel="stylesheet" href="estilos.css">
+
+    <script src="xslt-polyfill.min.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <header class="panel">
+        <h1>Visor de configuración de red</h1>
+
+        <p>
+            Pulsa el botón para consultar la configuración
+            registrada en el informe XML.
+        </p>
+
+        <button id="cargar-informe" type="button">
+            Mostrar informe
+        </button>
+
+        <p id="mensaje" role="status" aria-live="polite"></p>
+    </header>
+
+    <div id="resultado"></div>
+</body>
+</html>
