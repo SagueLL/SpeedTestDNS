@@ -9,8 +9,10 @@
         <html lang="es">
             <head>
                 <meta charset="UTF-8"/>
+                <!-- Adapta la página para dispositivos móviles -->
+                <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
                 <title>Informe de configuración de red</title>
-                <link rel="stylesheet" href="estilos.css"/>
+                <link rel="stylesheet" href="C:\Users\User\Desktop\SpeedTestDNS\funciones\P5\estilos.css"/>
             </head>
 
             <body>
