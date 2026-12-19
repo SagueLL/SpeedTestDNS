@@ -2,6 +2,10 @@
 const boton = document.getElementById("cargar-informe");
 const mensaje = document.getElementById("mensaje");
 const resultado = document.getElementById("resultado");
+const botonGuardar = document.getElementById("guardar-html");
+
+// Almacenará el HTML generado
+let htmlParaGuardar = "";
 
 // Rutas relativas a index.html, situado en funciones/P5.
 const rutaXML =
@@ -35,6 +39,9 @@ async function cargarDocumento(ruta) {
 
 // Cargar los archivos, transformar y mostrar el informe.
 async function mostrarInforme() {
+    botonGuardar.disabled = true;
+    htmlParaGuardar = ""; // Limpiar el contenido previo
+
     boton.disabled = true;
     mensaje.className = "";
     mensaje.textContent = "Cargando y transformando el informe...";
@@ -70,6 +77,16 @@ async function mostrarInforme() {
         const contenido = document.importNode(informe, true);
         resultado.replaceChildren(contenido);
 
+        // Se guarda el el archivo descargado junto a estilos.css
+        const enlaceCSS = htmlGenerado.querySelector("link[rel='stylesheet']");
+
+        enlaceCSS.setAttribute("href", "estilos.css");
+
+        // Convertir el documento generado en texto HTML
+        htmlParaGuardar = "<!DOCTYPE html>\n" + htmlGenerado.documentElement.outerHTML;
+
+        botonGuardar.disabled = false;
+
         mensaje.textContent = "Informe cargado correctamente.";
     } catch (error) {
         mensaje.className = "error";
@@ -80,5 +97,32 @@ async function mostrarInforme() {
     }
 }
 
-// Ejecutar la función cuando se pulse el botón.
+// Ejecutar la función cuando se pulse el botón de cargar informe.
 boton.addEventListener("click", mostrarInforme);
+
+// Ejecutar la función cuando se pulse el botón de guardar HTML.
+botonGuardar.addEventListener("click", () => {
+    if (!htmlParaGuardar) {
+        return;
+    }
+
+    // Crear un archivo en memoria con el contenido HTML.
+    const archivo = new Blob( // Representa el contenido que queremos guardar como archivo
+        [htmlParaGuardar],
+        { type: "text/html;charset=utf-8" }
+    );
+
+    // Crear una dirección temporal para descargarlo.
+    const url = URL.createObjectURL(archivo);
+
+    const enlace = document.createElement("a");
+    enlace.href = url;
+    enlace.download = "resultado.html"; // Nombre del archivo que se descargará
+
+    document.body.appendChild(enlace);
+    enlace.click();
+    enlace.remove();
+
+    // Liberar la dirección temporal después de iniciar la descarga.
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
